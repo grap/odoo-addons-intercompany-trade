@@ -39,7 +39,7 @@ class AccountMoveLine(models.Model):
     def _check_payable_receivable(self):
         # for intercompany trade move lines,
         # we requires for third party account (payment_term)
-        # an account with type 'liability_non_current'.
+        # an account with type 'asset_receivable'.
         # (and not asset_receivable / liability_payable)
         intercompany_trade_partner_lines = self.filtered(
             lambda line: line.move_id.intercompany_trade
@@ -50,14 +50,14 @@ class AccountMoveLine(models.Model):
                 include_receipts=True
             ) or line.move_id.is_purchase_document(include_receipts=True):
                 if (line.display_type == "payment_term") ^ (
-                    account_type == "liability_non_current"
+                    account_type == "asset_receivable"
                 ):
                     raise UserError(
                         _(
                             "Configuration error for"
                             " %(account_code)s - %(account_name)s.\n\n"
                             "In intercompany trade moves, only the account"
-                            " for partners should have a 'liability_non_current' type.",
+                            " for partners should have a 'asset_receivable' type.",
                             account_code=line.account_id.code,
                             account_name=line.account_id.name,
                         ),
