@@ -27,7 +27,7 @@ def migrate(env, version):
                     "code": "181",
                     "name": "Comptes de liaison des établissements",
                     "is_intercompany_trade": True,
-                    "account_type": "liability_non_current",
+                    "account_type": "asset_receivable",
                     "reconcile": True,
                     "company_id": cae_company.id,
                 }
@@ -35,7 +35,7 @@ def migrate(env, version):
         else:
             account_181.write(
                 {
-                    "account_type": "liability_non_current",
+                    "account_type": "asset_receivable",
                     "is_intercompany_trade": True,
                     "reconcile": True,
                 }
