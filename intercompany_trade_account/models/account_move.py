@@ -20,11 +20,23 @@ class AccountMove(models.Model):
     )
 
     intercompany_trade = fields.Boolean(
-        string="Intercompany Trade",
-        related="partner_id.intercompany_trade",
+        compute="_compute_intercompany_trade",
         store=True,
         precompute=True,
     )
+
+    @api.depends("partner_id.intercompany_trade", "move_type")
+    def _compute_intercompany_trade(self):
+        invoices = self.filtered(
+            lambda x: x.move_type
+            in ["out_invoice", "out_refund", "in_invoice", "in_refund"]
+        )
+
+        for move in invoices:
+            move.intercompany_trade = move.partner_id.intercompany_trade
+
+        for move in self - invoices:
+            move.intercompany_trade = False
 
     @api.depends("partner_id", "partner_shipping_id", "company_id")
     def _compute_fiscal_position_id(self):
@@ -65,7 +77,7 @@ class AccountMove(models.Model):
                 raise UserError(
                     _(
                         "You can not select an Intercompany Trade partner"
-                        "'%(partner_name)s' to create accouning move,"
+                        "'%(partner_name)s' to create accounting move,"
                         " that are not sale or purchase."
                         " Account move:  %(move_name)s. (#%(move_id)s)."
                         " Company: %(company_name)s.",
@@ -205,7 +217,11 @@ class AccountMove(models.Model):
             )
 
         # Check that Fiscal Position is OK for NON intercompany trade
-        if self.fiscal_position_id and self.fiscal_position_id.is_intercompany_trade:
+        if (
+            self.move_type in ["out_invoice", "out_refund", "in_invoice", "in_refund"]
+            and self.fiscal_position_id
+            and self.fiscal_position_id.is_intercompany_trade
+        ):
             raise UserError(
                 _(
                     "You can not use the fiscal position '%(fiscal_position_name)s'"
