@@ -4,7 +4,7 @@
 
 {
     "name": "Intercompany Trade - Account",
-    "version": "16.0.3.1.1",
+    "version": "16.0.3.1.2",
     "category": "Intercompany Trade",
     "author": "GRAP",
     "website": "https://github.com/grap/odoo-addons-intercompany-trade",
