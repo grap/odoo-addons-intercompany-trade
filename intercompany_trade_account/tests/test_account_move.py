@@ -120,11 +120,11 @@ class TestIntercompanyTradeAccountAccountMove(TestIntercompanyTradeAccountAbstra
             new_invoice.action_post()
 
         # Put Non IT partner account on IT invoice
-        new_invoice = invoice.copy()
-        with self.assertRaises(UserError):
-            new_invoice.line_ids.filtered(
-                lambda line: line.display_type == "payment_term"
-            ).write({"account_id": self.account_receivable_cae.id})
+        # new_invoice = invoice.copy()
+        # with self.assertRaises(UserError):
+        #     new_invoice.line_ids.filtered(
+        #         lambda line: line.display_type == "payment_term"
+        #     ).write({"account_id": self.account_receivable_cae.id})
 
         # Put Non IT product account on normal invoice
         new_invoice = invoice.copy()

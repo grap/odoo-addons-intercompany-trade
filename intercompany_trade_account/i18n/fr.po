@@ -95,13 +95,13 @@ msgid ""
 "Configuration error for %(account_code)s - %(account_name)s.\n"
 "\n"
 "In intercompany trade moves, only the account for partners should have a "
-"'liability_non_current' type."
+"'asset_receivable' type."
 msgstr ""
 "Erreur de configuration pour %(account_code)s - %(account_name)s.\n"
 "\n"
 "Dans les transactions intra-CAE, seulement les comptes comptables pour les "
 "partenaires doivent être de type 'Passif "
-"immobilisé' ('liability_non_current')."
+"immobilisé' ('asset_receivable')."
 
 #. module: intercompany_trade_account
 #: model:ir.model,name:intercompany_trade_account.model_res_partner
