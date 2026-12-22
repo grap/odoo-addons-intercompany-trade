@@ -87,17 +87,20 @@ class ResPartner(models.Model):
             if field_name.startswith("property_"):
                 res.append(field_name)
 
-        if self.env["res.company"].check_access_rights("write", raise_exception=False):
-            # Put here some NOT company dependent fields
-            # that are not "very important" and if
-            # there are not exact, that's not a big deal.
-            # Write here to avoid extra fastidious glue modules.
-            res += [
-                # grap / grap-odoo-business
-                # partner_distribution_channel_criterion
-                "distribution_channel_criterion",
-            ]
+        # Put here some NOT company dependent fields
+        # that are not "very important" and if
+        # there are not exact, that's not a big deal.
+        # Write here to avoid extra fastidious glue modules.
+        res += [
+            # grap / grap-odoo-business
+            # module: partner_distribution_channel_criterion
+            "distribution_channel_criterion",
+            # grap / grap-odoo-custom-account
+            # module: fermente_account_export
+            "export_suffix",
+        ]
 
+        if self.env["res.company"].check_access_rights("write", raise_exception=False):
             # User that can write companies could enable or disable
             # intercompany trade partners
             res.append("active")
